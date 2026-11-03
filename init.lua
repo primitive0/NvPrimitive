@@ -287,6 +287,11 @@ vim.lsp.config('clangd', {
 })
 vim.lsp.enable 'clangd'
 
+-- Spell checking
+vim.opt.spell = true
+vim.opt.spelllang = { 'en_us', 'ru_yo' }
+vim.opt.spelloptions = { 'noplainbuffer', 'camel' }
+
 -- Key mappings
 do
   local MiniBufremove = require 'mini.bufremove'
