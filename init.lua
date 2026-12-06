@@ -27,6 +27,7 @@ vim.opt.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 vim.opt.inccommand = 'split'
 vim.opt.cursorline = true
+vim.opt.colorcolumn = '+1'
 
 -- We must set leader early to ensure correct keymaps in plugins.
 vim.g.mapleader = ' '
@@ -250,15 +251,6 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('MyHighlightYank', { clear = true }),
   callback = function()
     vim.hl.on_yank()
-  end,
-})
-
--- Set colorcolumn depending on textwidth
-vim.api.nvim_create_autocmd({ 'BufEnter', 'OptionSet' }, {
-  pattern = { '*', 'textwidth' },
-  callback = function()
-    local textwidth = vim.bo.textwidth
-    vim.wo.colorcolumn = textwidth > 0 and tostring(textwidth + 1) or ''
   end,
 })
 
