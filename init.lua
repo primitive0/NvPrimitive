@@ -63,6 +63,7 @@ vim.pack.add {
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/folke/snacks.nvim',
   'https://github.com/nvim-mini/mini.nvim',
+  'https://github.com/lervag/vimtex',
 }
 
 -- Modus theme
@@ -292,6 +293,10 @@ vim.lsp.enable 'clangd'
 vim.opt.spell = true
 vim.opt.spelllang = { 'en_us', 'ru_yo' }
 vim.opt.spelloptions = { 'noplainbuffer', 'camel' }
+
+-- VimTeX
+vim.g.vimtex_view_method = 'zathura'
+vim.g.vimtex_imaps_enabled = 0
 
 -- Key mappings
 do
