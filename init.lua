@@ -381,3 +381,108 @@ do
     vim.keymap.set(mode, key, action)
   end
 end
+
+-- HACK: this implements javelin.el like functionality in Neovim
+do
+  local visits = require 'mini.visits'
+
+  visits.setup()
+
+  local function label(i)
+    return 'javelin:' .. i
+  end
+
+  local function get(i)
+    return visits.list_paths(nil, {
+      filter = label(i),
+    })[1]
+  end
+
+  local function clear(i)
+    visits.remove_label(label(i), '')
+  end
+
+  local function assign(i)
+    local path = vim.api.nvim_buf_get_name(0)
+
+    if vim.bo.buftype ~= '' or path == '' then
+      return
+    end
+
+    clear(i)
+    visits.add_label(label(i), path)
+  end
+
+  local function go_or_assign(i)
+    local path = get(i)
+
+    if path then
+      vim.cmd.edit(vim.fn.fnameescape(path))
+    else
+      assign(i)
+    end
+  end
+
+  local function menu()
+    local items = {}
+
+    for i = 1, 9 do
+      local path = get(i)
+
+      if path then
+        items[#items + 1] = {
+          slot = i,
+          file = path,
+          text = i .. ' ' .. path,
+        }
+      end
+    end
+
+    Snacks.picker.pick {
+      title = 'Javelin',
+      items = items,
+      preview = 'file',
+      confirm = 'jump',
+
+      format = function(item, picker)
+        local ret = {
+          { tostring(item.slot) .. '  ', 'Number' },
+        }
+
+        vim.list_extend(ret, Snacks.picker.format.file(item, picker))
+
+        return ret
+      end,
+
+      sort = {
+        fields = { 'score:desc', 'slot' },
+      },
+    }
+  end
+
+  local map = vim.keymap.set
+
+  for i = 1, 9 do
+    map('n', '<M-' .. i .. '>', function()
+      go_or_assign(i)
+    end, { desc = 'Javelin: jump or assign ' .. i })
+
+    map('n', '<leader><M-' .. i .. '>', function()
+      assign(i)
+    end, { desc = 'Javelin: assign ' .. i })
+
+    map('n', '<M-0>' .. i, function()
+      clear(i)
+    end, { desc = 'Javelin: clear ' .. i })
+  end
+
+  map('n', '<M-0>0', function()
+    for i = 1, 9 do
+      clear(i)
+    end
+  end, { desc = 'Javelin: clear all' })
+
+  map('n', '<M-->', menu, {
+    desc = 'Javelin: picker',
+  })
+end
