@@ -294,16 +294,6 @@ vim.g.vimtex_imaps_enabled = 0
 do
   local MiniBufremove = require 'mini.bufremove'
 
-  local function insert_newline_above()
-    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-    vim.api.nvim_buf_set_lines(0, row - 1, row - 1, true, { '' })
-  end
-
-  local function insert_newline_below()
-    local row, col = unpack(vim.api.nvim_win_get_cursor(0))
-    vim.api.nvim_buf_set_lines(0, row, row, true, { '' })
-  end
-
   local function yank_whole_buffer()
     -- TODO: refactor again, use commands :%y +
     local reg = vim.v.register
@@ -351,8 +341,6 @@ do
     { 'n', '<C-r>', '<NOP>'               },
     { 'n', '<A-k>', '<cmd>m .-2<CR>'      },
     { 'n', '<A-j>', '<cmd>m .+1<CR>'      },
-    { 'n', '[o',    insert_newline_above  },
-    { 'n', ']o',    insert_newline_below  },
 
     -- Insert mode
     { 'i', '<C-d>', '<C-o>de' },
